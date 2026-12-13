@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, BookOpen } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, BookOpen, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,18 +15,18 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isHome = location.pathname === '/';
-
   const navLinks = [
-    { name: 'About', href: isHome ? '#about' : '/#about' },
-    { name: 'Services', href: isHome ? '#services' : '/#services' },
-    { name: 'Why Me', href: isHome ? '#why-me' : '/#why-me' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Contact', href: isHome ? '#contact' : '/#contact' },
+    { name: 'About', to: '/#about' },
+    { name: 'Services', to: '/#services' },
+    { name: 'Why Me', to: '/#why-me' },
+    { name: 'FAQ', to: '/#faq' },
+    { name: 'Blog', to: '/blog' },
+    { name: 'Contact', to: '/#contact' },
   ];
 
   return (
     <nav
+      aria-label="Primary Navigation"
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
         isScrolled ? 'bg-brand-cream/90 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'
@@ -47,29 +46,42 @@ export function Navbar() {
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.to}
                 className="text-sm font-medium text-brand-teal/80 hover:text-brand-rose transition-colors"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
-            <a
-              href={isHome ? '#contact' : '/#contact'}
+            <Link
+              to="/#contact"
               className="px-5 py-2.5 rounded-full bg-brand-teal text-brand-cream text-sm font-medium hover:bg-brand-teal/90 transition-colors"
             >
               Book a Class
-            </a>
+            </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 text-brand-teal"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Mobile Quick Call + Menu Button */}
+          <div className="md:hidden flex items-center gap-2">
+            <a
+              href="tel:+919599663831"
+              aria-label="Call Laboni"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-teal text-brand-cream text-xs font-medium"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              Call
+            </a>
+            <button
+              type="button"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              className="p-2 text-brand-teal"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -77,22 +89,22 @@ export function Navbar() {
       {isMobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 right-0 bg-brand-cream border-t border-brand-teal/10 shadow-lg py-4 px-4 flex flex-col gap-4">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
-              href={link.href}
+              to={link.to}
               className="text-base font-medium text-brand-teal/80 hover:text-brand-rose transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {link.name}
-            </a>
+            </Link>
           ))}
-          <a
-            href={isHome ? '#contact' : '/#contact'}
+          <Link
+            to="/#contact"
             className="px-5 py-3 rounded-lg bg-brand-teal text-brand-cream text-center font-medium hover:bg-brand-teal/90 transition-colors mt-2"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Book a Class
-          </a>
+          </Link>
         </div>
       )}
     </nav>

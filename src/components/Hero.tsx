@@ -1,5 +1,11 @@
 import { motion } from 'motion/react';
-import { ArrowRight, BookOpen, PenTool, BookMarked } from 'lucide-react';
+import { ArrowRight, BookOpen, PenTool, Phone, MessageCircle, Mail } from 'lucide-react';
+
+const WHATSAPP_HERO_URL =
+  'https://wa.me/919599663831?text=' +
+  encodeURIComponent(
+    'Hello Laboni, I would like to book a trial online English class for the 2027–28 session.'
+  );
 
 export function Hero() {
   return (
@@ -20,28 +26,49 @@ export function Hero() {
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-rose/10 text-brand-rose text-sm font-medium mb-6">
               <span className="w-2 h-2 rounded-full bg-brand-rose animate-pulse" />
-              Accepting new students for 2026
+              Admissions Open for 2027–28 • Live Online Classes
             </div>
             <h1 className="text-5xl lg:text-7xl font-serif font-medium leading-[1.1] mb-6 text-brand-teal">
               Master English with <span className="text-brand-rose italic">Confidence</span> & <span className="text-brand-lilac italic">Clarity</span>
             </h1>
             <p className="text-lg text-brand-teal/80 mb-8 leading-relaxed max-w-xl">
-              Building a rock-solid foundation in grammar, reading comprehension, creative writing, and literature analysis for students across Delhi NCR.
+              Live, interactive online English tuition for the 2027–28 session across India &amp; Delhi NCR. Tailored for CBSE, ICSE, ISC, IB, and BA English Honours students—building a rock-solid foundation in grammar, reading comprehension, creative writing, and literature analysis.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4">
               <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-brand-teal text-brand-cream font-medium hover:bg-brand-teal/90 transition-all hover:gap-3"
+                href={WHATSAPP_HERO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-brand-teal text-brand-cream font-medium hover:bg-brand-teal/90 transition-all hover:gap-3 shadow-sm"
               >
-                Book a Trial Class
+                <MessageCircle className="w-4 h-4" />
+                WhatsApp for Trial Class
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="#services"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-transparent border border-brand-teal/20 text-brand-teal font-medium hover:bg-brand-teal/5 transition-colors"
+                href="tel:+919599663831"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white border border-brand-teal/20 text-brand-teal font-medium hover:border-brand-rose hover:text-brand-rose transition-colors"
               >
-                Explore Services
+                <Phone className="w-4 h-4 text-brand-rose" />
+                Call +91 95996 63831
+              </a>
+            </div>
+
+            {/* Instant direct contact links above the fold */}
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-brand-teal/75">
+              <a
+                href="mailto:laboniatwork@gmail.com"
+                className="inline-flex items-center gap-1.5 hover:text-brand-rose transition-colors"
+              >
+                <Mail className="w-4 h-4 text-brand-rose" />
+                laboniatwork@gmail.com
+              </a>
+              <a
+                href="#contact"
+                className="underline underline-offset-4 hover:text-brand-rose transition-colors"
+              >
+                Or send an enquiry form
               </a>
             </div>
 
@@ -69,13 +96,12 @@ export function Hero() {
           >
             <div className="relative w-full max-w-md mx-auto aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop"
-                alt="Student studying"
+                src="/images/hero.png"
+                alt="Laboni, experienced online English tutor for CBSE, ICSE, and BA English Honours"
                 className="object-cover w-full h-full"
-                referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-teal/80 via-transparent to-transparent" />
-              
+
               {/* Floating badges */}
               <div className="absolute bottom-6 left-6 right-6 flex flex-col gap-3">
                 <div className="bg-brand-cream/95 backdrop-blur-sm p-4 rounded-xl shadow-lg flex items-center gap-4 transform -translate-x-4">
@@ -84,17 +110,17 @@ export function Hero() {
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-brand-teal">All Grades & Boards</p>
-                    <p className="text-xs text-brand-teal/70">CBSE, ICSE & more till Class 12</p>
+                    <p className="text-xs text-brand-teal/70">CBSE, ICSE, ISC & IB till Class 12</p>
                   </div>
                 </div>
-                
+
                 <div className="bg-brand-cream/95 backdrop-blur-sm p-4 rounded-xl shadow-lg flex items-center gap-4 transform translate-x-4">
                   <div className="w-10 h-10 rounded-full bg-brand-lilac/30 flex items-center justify-center shrink-0">
                     <PenTool className="w-5 h-5 text-brand-teal" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-brand-teal">BA Hons English</p>
-                    <p className="text-xs text-brand-teal/70">Specialized college tutoring</p>
+                    <p className="text-xs text-brand-teal/70">Specialized undergraduate tutoring</p>
                   </div>
                 </div>
               </div>

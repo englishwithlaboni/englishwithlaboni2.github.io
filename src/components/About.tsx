@@ -38,10 +38,11 @@ export function About() {
           >
             <div className="aspect-[3/4] rounded-3xl overflow-hidden relative">
               <img
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000&auto=format&fit=crop"
-                alt="Teacher portrait"
+                src="/images/about.png"
+                alt="Portrait of Laboni, MA English, B.Ed. and CTET qualified English teacher in Delhi NCR"
+                loading="lazy"
+                decoding="async"
                 className="object-cover w-full h-full"
-                referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-brand-teal/10 mix-blend-multiply" />
             </div>
@@ -56,13 +57,13 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <h2 className="text-sm font-bold tracking-widest text-brand-rose uppercase mb-3">
+            <p className="text-sm font-bold tracking-widest text-brand-rose uppercase mb-3">
               Meet Your Tutor
-            </h2>
-            <h3 className="text-4xl lg:text-5xl font-serif font-medium text-brand-teal mb-6">
+            </p>
+            <h2 className="text-4xl lg:text-5xl font-serif font-medium text-brand-teal mb-6">
               Hi, I'm Laboni.
-            </h3>
-            
+            </h2>
+
             <div className="space-y-6 text-lg text-brand-teal/80 leading-relaxed mb-10">
               <p>
                 As an experienced English educator, I believe that mastering a language is more than just memorizing rules—it's about finding your voice and expressing yourself with clarity and confidence.
@@ -71,7 +72,7 @@ export function About() {
                 With over 7 years of teaching experience in prestigious schools across Delhi NCR, I've developed a patient, friendly, and calm teaching methodology that consistently delivers results and makes me a favorite among students.
               </p>
               <p>
-                Whether you're struggling with grammar basics, aiming for top grades in board exams, or navigating the complexities of BA English Honours literature, I tailor my approach to suit your unique learning style.
+                Whether you're struggling with grammar basics, aiming for 95+ in CBSE or ICSE board exams, or navigating the complexities of BA English Honours literature, I tailor my approach to suit your unique learning style.
               </p>
             </div>
 
@@ -82,7 +83,7 @@ export function About() {
                     {item.icon}
                   </div>
                   <div>
-                    <h4 className="font-semibold text-brand-teal">{item.title}</h4>
+                    <h3 className="font-semibold text-brand-teal">{item.title}</h3>
                     <p className="text-sm text-brand-teal/70">{item.desc}</p>
                   </div>
                 </div>
