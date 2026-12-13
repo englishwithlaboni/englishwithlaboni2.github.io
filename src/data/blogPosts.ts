@@ -42,7 +42,7 @@ export const blogPosts: BlogPost[] = [
       'English tuition Delhi NCR',
     ],
     image:
-      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=75&w=720&auto=format&fit=crop',
     imageAlt:
       'Student studying reading comprehension passages with highlighted notes and open textbooks',
     intro:
@@ -103,7 +103,7 @@ export const blogPosts: BlogPost[] = [
       'storytelling techniques',
     ],
     image:
-      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=75&w=720&auto=format&fit=crop',
     imageAlt:
       'Fountain pen resting on a notebook page for creative writing and essay composition',
     intro:
@@ -157,7 +157,7 @@ export const blogPosts: BlogPost[] = [
       'academic essay writing tips',
     ],
     image:
-      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=75&w=720&auto=format&fit=crop',
     imageAlt:
       'Stack of classic English literature novels and critical theory books for BA Honours study',
     intro:
@@ -217,7 +217,7 @@ export const blogPosts: BlogPost[] = [
       'improve English accuracy',
     ],
     image:
-      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=75&w=720&auto=format&fit=crop',
     imageAlt:
       'Open English grammar reference books and study notes on a wooden desk',
     intro:
@@ -278,7 +278,7 @@ export const blogPosts: BlogPost[] = [
       'stress free exam preparation',
     ],
     image:
-      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=75&w=720&auto=format&fit=crop',
     imageAlt:
       'Student writing a structured revision timetable for CBSE and ICSE English board exams',
     intro:

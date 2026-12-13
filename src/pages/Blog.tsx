@@ -1,5 +1,4 @@
 import { useState, useMemo } from 'react';
-import { motion } from 'motion/react';
 import { ArrowRight, Search, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { blogPosts } from '@/data/blogPosts';
@@ -36,29 +35,15 @@ export function Blog() {
   return (
     <main className="pt-32 pb-24 min-h-screen bg-brand-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-5xl lg:text-6xl font-serif font-medium text-brand-teal mb-6"
-          >
-            Insights & <span className="text-brand-rose italic">Inspiration</span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-brand-teal/80 mb-10"
-          >
-            Practical guides on English grammar, CBSE & ICSE board preparation, creative writing, and BA Honours literature analysis to help you master the language.
-          </motion.p>
+        <div className="text-center max-w-3xl mx-auto mb-12 animate-fade-up">
+          <h1 className="text-5xl lg:text-6xl font-serif font-medium text-brand-teal mb-6">
+            Insights &amp; <span className="text-brand-rose italic">Inspiration</span>
+          </h1>
+          <p className="text-lg text-brand-teal/80 mb-10">
+            Practical guides on English grammar, CBSE &amp; ICSE board preparation, creative writing, and BA Honours literature analysis to help you master the language.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="relative max-w-xl mx-auto mb-8"
-          >
+          <div className="relative max-w-xl mx-auto mb-8">
             <label htmlFor="blog-search" className="sr-only">
               Search English study articles
             </label>
@@ -71,7 +56,7 @@ export function Blog() {
               className="w-full pl-12 pr-4 py-4 rounded-full bg-white border border-brand-teal/10 focus:border-brand-rose focus:ring-2 focus:ring-brand-rose/20 outline-none shadow-sm transition-all"
             />
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-teal/40" />
-          </motion.div>
+          </div>
 
           {/* Category Filter Pills */}
           <div className="flex flex-wrap justify-center gap-2">
@@ -114,19 +99,18 @@ export function Blog() {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post, index) => (
-              <motion.article
+            {filteredPosts.map((post) => (
+              <article
                 key={post.slug}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08 }}
                 className="group flex flex-col h-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-brand-teal/5"
               >
                 <Link to={`/blog/${post.slug}`} className="flex flex-col h-full">
-                  <div className="aspect-[4/3] overflow-hidden relative">
+                  <div className="aspect-[4/3] overflow-hidden relative bg-brand-cream">
                     <img
                       src={post.image}
                       alt={post.imageAlt}
+                      width={720}
+                      height={540}
                       loading="lazy"
                       decoding="async"
                       className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
@@ -156,7 +140,7 @@ export function Blog() {
                     </div>
                   </div>
                 </Link>
-              </motion.article>
+              </article>
             ))}
           </div>
         )}

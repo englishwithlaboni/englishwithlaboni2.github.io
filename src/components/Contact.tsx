@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import { motion } from 'motion/react';
 import { Phone, Mail, MapPin, Send, MessageCircle, CheckCircle2 } from 'lucide-react';
 
 const GRADE_LABELS: Record<string, string> = {
@@ -53,12 +52,7 @@ export function Contact() {
     <section id="contact" className="py-24 bg-brand-cream relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
+          <div>
             <p className="text-sm font-bold tracking-widest text-brand-rose uppercase mb-3">
               Get in Touch
             </p>
@@ -106,16 +100,10 @@ export function Contact() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-brand-teal/5 relative"
-          >
-            <div className="absolute -top-6 -right-6 w-24 h-24 bg-brand-rose-light rounded-full -z-10 blur-xl opacity-60" />
+          <div className="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-brand-teal/5 relative">
+            <div className="absolute -top-6 -right-6 w-24 h-24 bg-brand-rose-light rounded-full -z-10 blur-xl opacity-60 pointer-events-none" aria-hidden="true" />
 
             <h3 className="text-2xl font-serif font-medium text-brand-teal mb-2">
               Book a Trial Class
@@ -224,7 +212,7 @@ export function Contact() {
                 </button>
               </div>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

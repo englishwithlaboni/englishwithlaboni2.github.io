@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { ArrowRight, BookOpen, PenTool, Phone, MessageCircle, Mail } from 'lucide-react';
 
 const WHATSAPP_HERO_URL =
@@ -9,27 +8,22 @@ const WHATSAPP_HERO_URL =
 
 export function Hero() {
   return (
-    <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+    <section className="relative pt-28 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
       {/* Background decorative elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none" aria-hidden="true">
         <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-brand-rose-light/30 blur-3xl opacity-60" />
         <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-brand-lilac/20 blur-3xl opacity-60" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-2xl"
-          >
+          <div className="max-w-2xl animate-fade-up">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-rose/10 text-brand-rose text-sm font-medium mb-6">
               <span className="w-2 h-2 rounded-full bg-brand-rose animate-pulse" />
               Admissions Open for 2027–28 • Live Online Classes
             </div>
             <h1 className="text-5xl lg:text-7xl font-serif font-medium leading-[1.1] mb-6 text-brand-teal">
-              Master English with <span className="text-brand-rose italic">Confidence</span> & <span className="text-brand-lilac italic">Clarity</span>
+              Master English with <span className="text-brand-rose italic">Confidence</span> &amp; <span className="text-brand-lilac italic">Clarity</span>
             </h1>
             <p className="text-lg text-brand-teal/80 mb-8 leading-relaxed max-w-xl">
               Live, interactive online English tuition for the 2027–28 session across India &amp; Delhi NCR. Tailored for CBSE, ICSE, ISC, IB, and BA English Honours students—building a rock-solid foundation in grammar, reading comprehension, creative writing, and literature analysis.
@@ -86,20 +80,22 @@ export function Hero() {
                 <span className="text-sm text-brand-teal/70">Delhi NCR Schools</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative lg:ml-auto"
-          >
-            <div className="relative w-full max-w-md mx-auto aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
-              <img
-                src="/images/hero.png"
-                alt="Laboni, experienced online English tutor for CBSE, ICSE, and BA English Honours"
-                className="object-cover w-full h-full"
-              />
+          <div className="relative lg:ml-auto animate-fade-up-delay">
+            <div className="relative w-full max-w-md mx-auto aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl bg-brand-teal/10">
+              <picture>
+                <source srcSet="/images/hero.webp" type="image/webp" />
+                <img
+                  src="/images/hero.png"
+                  alt="Laboni, experienced online English tutor for CBSE, ICSE, and BA English Honours"
+                  width={864}
+                  height={1152}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="object-cover w-full h-full"
+                />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-t from-brand-teal/80 via-transparent to-transparent" />
 
               {/* Floating badges */}
@@ -109,8 +105,8 @@ export function Hero() {
                     <BookOpen className="w-5 h-5 text-brand-rose" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-brand-teal">All Grades & Boards</p>
-                    <p className="text-xs text-brand-teal/70">CBSE, ICSE, ISC & IB till Class 12</p>
+                    <p className="text-sm font-semibold text-brand-teal">All Grades &amp; Boards</p>
+                    <p className="text-xs text-brand-teal/70">CBSE, ICSE, ISC &amp; IB till Class 12</p>
                   </div>
                 </div>
 
@@ -125,7 +121,7 @@ export function Hero() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

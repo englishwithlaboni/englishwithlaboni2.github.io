@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Lightbulb, BookOpen } from 'lucide-react';
 import { blogPosts, getBlogPostBySlug } from '@/data/blogPosts';
 import { useSEO } from '@/hooks/useSEO';
@@ -91,11 +90,7 @@ export function BlogPost() {
           <span className="text-brand-teal font-medium line-clamp-1">{post.title}</span>
         </nav>
 
-        <motion.header
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-10"
-        >
+        <header className="mb-10 animate-fade-up">
           <div className="flex flex-wrap items-center gap-4 mb-5">
             <span className="px-3.5 py-1 rounded-full bg-brand-rose/15 text-brand-rose text-xs font-bold uppercase tracking-wider">
               {post.category}
@@ -117,12 +112,16 @@ export function BlogPost() {
           <p className="text-xl text-brand-teal/80 leading-relaxed">
             {post.intro}
           </p>
-        </motion.header>
+        </header>
 
         <div className="aspect-[16/9] rounded-3xl overflow-hidden shadow-lg mb-12 bg-white">
           <img
             src={post.image}
             alt={post.imageAlt}
+            width={720}
+            height={405}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
@@ -187,7 +186,7 @@ export function BlogPost() {
                   Need Personalized Guidance in English?
                 </p>
                 <p className="text-sm text-brand-cream/75">
-                  BA English Hons (Topper) • MA English (Calcutta Univ.) • B.Ed. & CTET • 7+ Years in Delhi NCR
+                  BA English Hons (Topper) • MA English (Calcutta Univ.) • B.Ed. &amp; CTET • 7+ Years Experience
                 </p>
               </div>
             </div>
@@ -222,10 +221,12 @@ export function BlogPost() {
                 to={`/blog/${rel.slug}`}
                 className="group bg-white rounded-2xl overflow-hidden border border-brand-teal/5 shadow-sm hover:shadow-md transition-all flex flex-col"
               >
-                <div className="aspect-[16/10] overflow-hidden">
+                <div className="aspect-[16/10] overflow-hidden bg-brand-cream">
                   <img
                     src={rel.image}
                     alt={rel.imageAlt}
+                    width={720}
+                    height={450}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

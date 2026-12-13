@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 
 export const faqItems = [
@@ -42,32 +41,15 @@ export function FAQ() {
     <section id="faq" className="py-24 bg-white relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-sm font-bold tracking-widest text-brand-rose uppercase mb-3"
-          >
+          <p className="text-sm font-bold tracking-widest text-brand-rose uppercase mb-3">
             Common Questions
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl lg:text-5xl font-serif font-medium text-brand-teal mb-6"
-          >
+          </p>
+          <h2 className="text-4xl lg:text-5xl font-serif font-medium text-brand-teal mb-6">
             Frequently Asked Questions
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-brand-teal/80"
-          >
+          </h2>
+          <p className="text-lg text-brand-teal/80">
             Everything parents and students want to know about live online English tuition for the 2027–28 session.
-          </motion.p>
+          </p>
         </div>
 
         <div className="space-y-4">
@@ -93,21 +75,17 @@ export function FAQ() {
                     }`}
                   />
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="overflow-hidden"
-                    >
-                      <p className="px-6 pb-6 text-brand-teal/80 leading-relaxed">
-                        {item.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-6 pb-6 text-brand-teal/80 leading-relaxed">
+                      {item.answer}
+                    </p>
+                  </div>
+                </div>
               </div>
             );
           })}

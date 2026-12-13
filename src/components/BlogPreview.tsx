@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { blogPosts } from '@/data/blogPosts';
@@ -11,30 +10,14 @@ export function BlogPreview() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-sm font-bold tracking-widest text-brand-rose uppercase mb-3"
-            >
+            <p className="text-sm font-bold tracking-widest text-brand-rose uppercase mb-3">
               Latest Insights
-            </motion.p>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-4xl lg:text-5xl font-serif font-medium text-brand-teal"
-            >
+            </p>
+            <h2 className="text-4xl lg:text-5xl font-serif font-medium text-brand-teal">
               From the Blog
-            </motion.h2>
+            </h2>
           </div>
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
+          <div>
             <Link
               to="/blog"
               className="inline-flex items-center gap-2 text-brand-teal font-medium hover:text-brand-rose transition-colors"
@@ -42,24 +25,19 @@ export function BlogPreview() {
               View all articles
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </motion.div>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredPosts.map((post, index) => (
-            <motion.article
-              key={post.slug}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group flex flex-col h-full"
-            >
+          {featuredPosts.map((post) => (
+            <article key={post.slug} className="group flex flex-col h-full">
               <Link to={`/blog/${post.slug}`} className="flex flex-col h-full">
-                <div className="aspect-[4/3] rounded-2xl overflow-hidden mb-6 relative">
+                <div className="aspect-[4/3] rounded-2xl overflow-hidden mb-6 relative bg-white">
                   <img
                     src={post.image}
                     alt={post.imageAlt}
+                    width={720}
+                    height={540}
                     loading="lazy"
                     decoding="async"
                     className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
@@ -85,7 +63,7 @@ export function BlogPreview() {
                   </div>
                 </div>
               </Link>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
